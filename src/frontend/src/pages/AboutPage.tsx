@@ -75,7 +75,7 @@ export function AboutPage() {
             Our Story
           </p>
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[0.95] mb-8">
-            We started with a{" "}
+            The clothes you've always{" "}
             <em
               className="font-display font-normal"
               style={{
@@ -83,14 +83,13 @@ export function AboutPage() {
                 color: "oklch(var(--muted-foreground))",
               }}
             >
-              list.
+              wanted.
             </em>
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
-            A collection of fashion pieces we actually wanted to own. Clothing
-            with intention. Pieces that outlast trends and earn a permanent
-            place in your wardrobe. Terrence Tan Lee is that vision, made
-            accessible.
+            Wishlist was founded by Kento Wong Lee with a simple idea: even
+            though there are countless clothes in the world, it's often hard to
+            find the ones you truly want.
           </p>
         </motion.div>
       </section>
@@ -101,7 +100,7 @@ export function AboutPage() {
           <div className="relative rounded-sm overflow-hidden aspect-[16/9] bg-wishlist-cream">
             <img
               src="/assets/uploads/14a7c72f2bc24e76a21bc92215ddb3ca-2.jpg"
-              alt="Terrence Tan Lee"
+              alt="Wishlist"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/10 to-transparent" />
@@ -114,7 +113,7 @@ export function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           <FadeInSection>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
-              Not more things.
+              Not just clothes.
               <br />
               <em
                 className="font-display font-normal"
@@ -123,31 +122,22 @@ export function AboutPage() {
                   color: "oklch(var(--muted-foreground))",
                 }}
               >
-                Better
+                The right
               </em>{" "}
-              things.
+              clothes.
             </h2>
           </FadeInSection>
           <FadeInSection delay={100}>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
-                Terrence Tan Lee was founded on a simple belief: you don't need
-                more clothes — you need fewer, better ones. In a world flooded
-                with fast fashion, we've made the hard decisions so you don't
-                have to.
+                Inspired by curated, editorial fashion seen online, Wishlist was
+                created to bring those ideas into reality. Every piece is
+                thoughtfully selected and designed to feel intentional,
+                wearable, and timeless bridging inspiration and real life.
               </p>
               <p>
-                Our team spends countless hours sourcing fabrics, testing
-                silhouettes, and vetting every design before anything earns a
-                place in our collection. We believe in clothing that earns its
-                keep — pieces you'll reach for every day and still appreciate
-                years from now.
-              </p>
-              <p>
-                Every category we enter, we commit to deeply. We'd rather carry
-                three exceptional shirts than thirty mediocre ones. Our
-                collection is intentionally small, intentionally curated, and
-                always evolving.
+                Wishlist exists to make finding the right clothing effortless,
+                honest, and inspiring.
               </p>
             </div>
           </FadeInSection>

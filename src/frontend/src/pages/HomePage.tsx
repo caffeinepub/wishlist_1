@@ -78,7 +78,7 @@ export function HomePage() {
         <div className="absolute inset-0">
           <img
             src="/assets/uploads/952129590a0cb934971fb405b1ce688d-7.jpg"
-            alt="Terrence Tan Lee collection"
+            alt="Wishlist collection"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
@@ -184,7 +184,6 @@ export function HomePage() {
               <FadeInSection key={product.id.toString()} delay={i * 80}>
                 <ProductCard
                   product={product}
-                  index={i}
                   ocid={`shop.product_card.${i + 1}`}
                 />
               </FadeInSection>
@@ -208,7 +207,7 @@ export function HomePage() {
           <FadeInSection>
             <div className="text-center mb-16">
               <p className="text-xs tracking-brand uppercase text-muted-foreground mb-3">
-                Why Terrence Tan Lee
+                Why Wishlist
               </p>
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">
                 The standard we hold ourselves to

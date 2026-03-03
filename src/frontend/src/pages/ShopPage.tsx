@@ -164,7 +164,6 @@ export function ShopPage() {
               <ProductCard
                 key={product.id.toString()}
                 product={product}
-                index={i}
                 ocid={`shop.product_card.${i + 1}`}
               />
             ))}

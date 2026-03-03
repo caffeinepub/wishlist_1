@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { useGetProducts } from "../hooks/useQueries";
-import { formatPrice, getProductImage } from "../utils/productImages";
+import { formatPrice } from "../utils/productImages";
 
 export function CartPage() {
   const {
@@ -25,17 +25,14 @@ export function CartPage() {
   const isLoading = cartLoading || productsLoading;
 
   // Enrich cart items with product data
-  const enrichedItems = cartItems.map((item, index) => {
+  const enrichedItems = cartItems.map((item) => {
     const product = allProducts.find(
-      (p) => p.id.toString() === item.productId.toString(),
-    );
-    const productIndex = allProducts.findIndex(
       (p) => p.id.toString() === item.productId.toString(),
     );
     return {
       ...item,
       product,
-      imageUrl: getProductImage(productIndex >= 0 ? productIndex : index),
+      imageUrl: product?.imageUrl ?? "",
     };
   });
 

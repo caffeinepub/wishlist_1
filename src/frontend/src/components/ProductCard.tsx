@@ -3,27 +3,20 @@ import { Loader2, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import type { Product } from "../backend.d.ts";
 import { useCart } from "../context/CartContext";
-import {
-  PRODUCT_OVERRIDES,
-  formatPrice,
-  getProductImage,
-} from "../utils/productImages";
+import { formatPrice } from "../utils/productImages";
 
 interface ProductCardProps {
   product: Product;
-  index: number;
   ocid?: string;
 }
 
-export function ProductCard({ product, index, ocid }: ProductCardProps) {
+export function ProductCard({ product, ocid }: ProductCardProps) {
   const { addItem } = useCart();
   const [adding, setAdding] = useState(false);
 
-  const imageUrl = getProductImage(index);
-  const override =
-    PRODUCT_OVERRIDES[index % Object.keys(PRODUCT_OVERRIDES).length] ?? {};
-  const displayName = override.name ?? product.name;
-  const displayPrice = override.priceCents ?? product.priceCents;
+  const imageUrl = product.imageUrl;
+  const displayName = product.name;
+  const displayPrice = product.priceCents;
 
   async function handleAddToCart(e: React.MouseEvent) {
     e.preventDefault();

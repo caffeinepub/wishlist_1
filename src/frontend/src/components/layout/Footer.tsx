@@ -14,7 +14,7 @@ export function Footer() {
         {/* Brand */}
         <div>
           <span className="text-sm tracking-brand font-semibold uppercase block mb-4">
-            Terrence Tan Lee
+            Wishlist
           </span>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
             Curated fashion for the considered wardrobe. Each piece chosen for
@@ -22,19 +22,19 @@ export function Footer() {
           </p>
           <div className="flex gap-4 mt-6">
             <a
-              href="https://instagram.com/terrencetanlee"
+              href="https://instagram.com/wishlistsg"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram @wishlistsg"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
               <SiInstagram className="w-4 h-4" />
             </a>
             <a
-              href="https://x.com/terrencetanlee"
+              href="https://x.com/wishlistsg"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="X / Twitter"
+              aria-label="X / Twitter @wishlistsg"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
               <SiX className="w-4 h-4" />
@@ -88,7 +88,7 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="max-w-7xl mx-auto px-6 md:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground">
-            © {year} Terrence Tan Lee. All rights reserved.
+            © {year} Wishlist. All rights reserved.
           </p>
           <a
             href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${hostname}`}

@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { useCart } from "../context/CartContext";
 import { usePlaceOrder } from "../hooks/useQueries";
 import { useGetProducts } from "../hooks/useQueries";
-import { formatPrice, getProductImage } from "../utils/productImages";
+import { formatPrice } from "../utils/productImages";
 
 export function CheckoutPage() {
   const navigate = useNavigate();
@@ -25,17 +25,14 @@ export function CheckoutPage() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const enrichedItems = cartItems.map((item, index) => {
+  const enrichedItems = cartItems.map((item) => {
     const product = allProducts.find(
-      (p) => p.id.toString() === item.productId.toString(),
-    );
-    const productIndex = allProducts.findIndex(
       (p) => p.id.toString() === item.productId.toString(),
     );
     return {
       ...item,
       product,
-      imageUrl: getProductImage(productIndex >= 0 ? productIndex : index),
+      imageUrl: product?.imageUrl ?? "",
     };
   });
 

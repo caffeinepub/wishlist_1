@@ -13,14 +13,11 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { ProductCard } from "../components/ProductCard";
 import { useCart } from "../context/CartContext";
 import { useGetProductById, useGetProducts } from "../hooks/useQueries";
-import {
-  PRODUCT_OVERRIDES,
-  formatPrice,
-  getProductImage,
-} from "../utils/productImages";
+import { formatPrice } from "../utils/productImages";
 
 const TRUST_SIGNALS = [
   { icon: Shield, label: "Quality Guaranteed", desc: "Every piece is vetted" },
@@ -36,20 +33,16 @@ export function ProductDetailPage() {
   const { data: allProducts = [] } = useGetProducts();
   const { addItem } = useCart();
 
+  const [selectedSize, setSelectedSize] = useState<"S" | "M" | "L" | null>(
+    null,
+  );
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
   const [buying, setBuying] = useState(false);
 
-  // Find index among all products for image mapping
-  const productIndex = allProducts.findIndex((p) => p.id.toString() === id);
-  const imageIdx = productIndex >= 0 ? productIndex : 0;
-  const imageUrl = product ? getProductImage(imageIdx) : null;
-
-  // Apply product name/price overrides
-  const override =
-    PRODUCT_OVERRIDES[imageIdx % Object.keys(PRODUCT_OVERRIDES).length] ?? {};
-  const displayName = override.name ?? product?.name ?? "";
-  const displayPrice = override.priceCents ?? product?.priceCents ?? BigInt(0);
+  const imageUrl = product?.imageUrl ?? null;
+  const displayName = product?.name ?? "";
+  const displayPrice = product?.priceCents ?? BigInt(0);
 
   // Related products (excluding current)
   const related = allProducts
@@ -59,6 +52,10 @@ export function ProductDetailPage() {
 
   async function handleAddToCart() {
     if (!product) return;
+    if (!selectedSize) {
+      toast.error("Please select a size");
+      return;
+    }
     setAdding(true);
     try {
       await addItem(product.id, BigInt(quantity));
@@ -69,6 +66,10 @@ export function ProductDetailPage() {
 
   async function handleBuyNow() {
     if (!product) return;
+    if (!selectedSize) {
+      toast.error("Please select a size");
+      return;
+    }
     setBuying(true);
     try {
       await addItem(product.id, BigInt(quantity));
@@ -171,6 +172,38 @@ export function ProductDetailPage() {
                   </ul>
                 )}
 
+                {/* Size selector */}
+                <div className="mb-6">
+                  <span className="text-xs text-muted-foreground uppercase tracking-wide block mb-3">
+                    Size
+                  </span>
+                  <div className="flex gap-2">
+                    {(
+                      [
+                        { label: "Small", value: "S" },
+                        { label: "Medium", value: "M" },
+                        { label: "Large", value: "L" },
+                      ] as const
+                    ).map(({ label, value }) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => setSelectedSize(value)}
+                        aria-label={label}
+                        aria-pressed={selectedSize === value}
+                        data-ocid={`product.size_${value.toLowerCase()}_button`}
+                        className={`w-12 h-12 text-sm font-medium rounded-sm border transition-colors ${
+                          selectedSize === value
+                            ? "border-foreground bg-foreground text-background"
+                            : "border-border text-foreground hover:border-foreground/60"
+                        }`}
+                      >
+                        {value}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Quantity */}
                 <div className="flex items-center gap-3 mb-6">
                   <span className="text-xs text-muted-foreground uppercase tracking-wide">
@@ -270,7 +303,6 @@ export function ProductDetailPage() {
                 <ProductCard
                   key={p.id.toString()}
                   product={p}
-                  index={i + 1}
                   ocid={`shop.product_card.${i + 1}`}
                 />
               ))}

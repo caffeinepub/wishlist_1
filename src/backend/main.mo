@@ -9,6 +9,8 @@ import Iter "mo:core/Iter";
 import Runtime "mo:core/Runtime";
 import Principal "mo:core/Principal";
 
+
+
 actor {
   type Product = {
     id : Nat;
@@ -50,152 +52,92 @@ actor {
     timestamp : Time.Time;
   };
 
-  // Products
   let products = Map.empty<Nat, Product>();
-  var nextProductId = 1;
+  var nextProductId = 8;
 
-  // Carts
   let carts = Map.empty<Principal, Cart>();
-
-  // Orders
   let orders = Map.empty<Nat, Order>();
   var nextOrderId = 1;
-
-  // Contact Messages
   let contactMessages = List.empty<ContactMessage>();
 
   func seedProducts() {
     let sampleProducts : [Product] = [
       {
         id = 1;
-        name = "Luxury T-Shirt";
-        category = "Essentials";
-        priceCents = 2999;
-        description = "Premium cotton t-shirt with a tailored fit.";
-        features = ["100% cotton", "S-XL sizes", "Multiple colors"];
-        imageUrl = "https://example.com/tshirt.jpg";
-        stock = 50;
+        name = "Baggy Vintage Pants";
+        category = "Pants";
+        priceCents = 399900;
+        description = "Relaxed vintage-inspired baggy pants in a rich brown plaid. A statement piece built for effortless style.";
+        features = ["Relaxed baggy fit", "Vintage plaid pattern", "High-quality fabric", "Unisex design"];
+        imageUrl = "/assets/uploads/728ed3a7056f6d549e4713cb5a9fdc99-3.jpg";
+        stock = 20;
       },
       {
         id = 2;
-        name = "Leather Wallet";
-        category = "Essentials";
-        priceCents = 4999;
-        description = "Handcrafted genuine leather wallet.";
-        features = ["Multiple card slots", "RFID protection"];
-        imageUrl = "https://example.com/wallet.jpg";
-        stock = 30;
+        name = "Baggy Vintage Pants";
+        category = "Pants";
+        priceCents = 399900;
+        description = "Relaxed vintage-inspired baggy pants in a bold black plaid. A versatile wardrobe essential.";
+        features = ["Relaxed baggy fit", "Black plaid pattern", "High-quality fabric", "Unisex design"];
+        imageUrl = "/assets/uploads/c06bd491e629cc58123c67f059c56864-5.jpg";
+        stock = 20;
       },
       {
         id = 3;
-        name = "Designer Sneakers";
-        category = "Essentials";
-        priceCents = 12999;
-        description = "Stylish sneakers with premium materials.";
-        features = ["Leather & suede", "Comfort fit"];
-        imageUrl = "https://example.com/sneakers.jpg";
+        name = "Olive Baggy Pants";
+        category = "Pants";
+        priceCents = 399900;
+        description = "Easy-wearing olive baggy pants with a clean, relaxed silhouette. A modern wardrobe staple.";
+        features = ["Wide-leg fit", "Olive colourway", "Soft comfortable fabric", "Everyday wear"];
+        imageUrl = "/assets/uploads/952129590a0cb934971fb405b1ce688d-7.jpg";
         stock = 20;
       },
       {
         id = 4;
-        name = "Smartwatch";
-        category = "Lifestyle";
-        priceCents = 19999;
-        description = "Feature-rich smartwatch with fitness tracking.";
-        features = ["Heart rate monitor", "Water resistant"];
-        imageUrl = "https://example.com/smartwatch.jpg";
-        stock = 15;
+        name = "Burgundy Ribbed Shirt";
+        category = "Shirts";
+        priceCents = 199900;
+        description = "A refined burgundy ribbed shirt with a clean cut and premium texture. Understated luxury for every occasion.";
+        features = ["Ribbed texture", "Deep burgundy colour", "Regular fit", "Premium fabric"];
+        imageUrl = "/assets/uploads/77e7db1cfaa122f30cdd3542264cd8af-1.jpg";
+        stock = 30;
       },
       {
         id = 5;
-        name = "Bluetooth Earbuds";
-        category = "Lifestyle";
-        priceCents = 8999;
-        description = "Wireless earbuds with noise cancellation.";
-        features = ["Long battery life", "Charging case included"];
-        imageUrl = "https://example.com/earbuds.jpg";
-        stock = 25;
+        name = "Cat Embroidery Shirt";
+        category = "Shirts";
+        priceCents = 199900;
+        description = "A playful yet sophisticated shirt featuring a delicate cat embroidery detail. Unique and wearable art.";
+        features = ["Cat embroidery detail", "Soft fabric", "Relaxed fit", "Conversation piece"];
+        imageUrl = "/assets/uploads/e69659b53c59b7ce39b555473713f573-4.jpg";
+        stock = 30;
       },
       {
         id = 6;
-        name = "Espresso Machine";
-        category = "Lifestyle";
-        priceCents = 24999;
-        description = "Premium espresso machine for coffee lovers.";
-        features = ["Built-in grinder", "Programmable settings"];
-        imageUrl = "https://example.com/espresso.jpg";
-        stock = 10;
+        name = "Cat Denim Skirt";
+        category = "Skirts";
+        priceCents = 199900;
+        description = "A charming denim skirt with a subtle cat embroidery accent. Effortlessly cool and feminine.";
+        features = ["Denim fabric", "Cat embroidery detail", "A-line silhouette", "Versatile styling"];
+        imageUrl = "/assets/uploads/17c0fa49f6b4bb9827425433e5b4caf0-6.jpg";
+        stock = 25;
       },
       {
         id = 7;
-        name = "Limited Edition Watch";
-        category = "Limited";
-        priceCents = 49999;
-        description = "Exclusive watch with unique design.";
-        features = ["Numbered edition", "Luxury materials"];
-        imageUrl = "https://example.com/watch.jpg";
-        stock = 5;
-      },
-      {
-        id = 8;
-        name = "Artisan Handbag";
-        category = "Limited";
-        priceCents = 29999;
-        description = "Handcrafted handbag from premium leather.";
-        features = ["Unique design", "Limited stock"];
-        imageUrl = "https://example.com/handbag.jpg";
-        stock = 8;
-      },
-      {
-        id = 9;
-        name = "Signature Fragrance";
-        category = "Limited";
-        priceCents = 14999;
-        description = "Exclusive fragrance with unique scent profile.";
-        features = ["Long-lasting", "Elegant packaging"];
-        imageUrl = "https://example.com/fragrance.jpg";
-        stock = 12;
-      },
-      {
-        id = 10;
-        name = "Gift Card $50";
-        category = "Essentials";
-        priceCents = 5000;
-        description = "Wishlist brand gift card.";
-        features = ["Digital delivery", "No expiration"];
-        imageUrl = "https://example.com/giftcard50.jpg";
-        stock = 100;
-      },
-      {
-        id = 11;
-        name = "Gift Card $100";
-        category = "Essentials";
-        priceCents = 10000;
-        description = "Wishlist brand gift card.";
-        features = ["Digital delivery", "No expiration"];
-        imageUrl = "https://example.com/giftcard100.jpg";
-        stock = 100;
-      },
-      {
-        id = 12;
-        name = "Lifestyle Bundle";
-        category = "Lifestyle";
-        priceCents = 39999;
-        description = "Special bundle of lifestyle products.";
-        features = ["Includes 3 products", "Exclusive savings"];
-        imageUrl = "https://example.com/bundle.jpg";
-        stock = 10;
+        name = "Jacket & Skirt Set";
+        category = "Sets";
+        priceCents = 399900;
+        description = "A polished co-ord set pairing a structured jacket with a matching skirt. Elevated dressing, effortlessly done.";
+        features = ["Co-ordinated set", "Structured jacket", "Matching skirt", "Premium finish"];
+        imageUrl = "/assets/uploads/14a7c72f2bc24e76a21bc92215ddb3ca-2.jpg";
+        stock = 15;
       },
     ];
 
     for (product in sampleProducts.values()) {
       products.add(product.id, product);
     };
-    nextProductId := 13;
   };
-
-  // Seed on first installation
-  seedProducts();
 
   // Product APIs
   public query ({ caller }) func getProducts() : async [Product] {
@@ -210,16 +152,13 @@ actor {
   };
 
   public query ({ caller }) func getProductsByCategory(category : Text) : async [Product] {
-    let filtered = products.values().toArray().filter(
+    products.values().toArray().filter(
       func(p) { p.category == category }
     );
-    filtered;
   };
 
   public query ({ caller }) func getCategories() : async [Text] {
-    products.values().toArray().map(
-      func(p) { p.category }
-    );
+    products.values().toArray().map(func(p) { p.category });
   };
 
   public shared ({ caller }) func addProduct(product : Product) : async () {

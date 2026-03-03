@@ -44,7 +44,7 @@ export function Navigation() {
           {/* Logo */}
           <Link to="/" className="flex-shrink-0 group">
             <span className="text-sm font-bold text-foreground uppercase select-none tracking-[0.22em] transition-opacity duration-200 group-hover:opacity-70">
-              Terrence Tan Lee
+              Wishlist
             </span>
           </Link>
 

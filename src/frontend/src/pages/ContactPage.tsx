@@ -210,12 +210,15 @@ export function ContactPage() {
                 Email
               </p>
               <a
-                href="mailto:hello@terrencetanlee.com"
+                href="mailto:Shawnsaiborne@gmail.com"
                 className="flex items-center gap-2 text-sm hover:text-muted-foreground transition-colors"
               >
                 <Mail className="w-4 h-4 text-muted-foreground" />
-                hello@terrencetanlee.com
+                Shawnsaiborne@gmail.com
               </a>
+              <p className="text-xs text-muted-foreground mt-2 ml-6">
+                Orders & notifications sent here
+              </p>
             </div>
 
             <div>
@@ -234,26 +237,33 @@ export function ContactPage() {
               </p>
               <div className="flex gap-4">
                 <a
-                  href="https://instagram.com/terrencetanlee"
+                  href="https://instagram.com/wishlistsg"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram"
+                  aria-label="Instagram @wishlistsg"
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <SiInstagram className="w-4 h-4" />
-                  @terrencetanlee
+                  @wishlistsg
                 </a>
                 <a
-                  href="https://x.com/terrencetanlee"
+                  href="https://x.com/wishlistsg"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="X"
+                  aria-label="X @wishlistsg"
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <SiX className="w-4 h-4" />
-                  @terrencetanlee
+                  @wishlistsg
                 </a>
               </div>
+            </div>
+
+            <div>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground mb-4 font-medium">
+                Owner
+              </p>
+              <p className="text-sm">Kento Wong Lee</p>
             </div>
 
             <div className="bg-wishlist-cream rounded-sm p-5">
