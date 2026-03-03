@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Wishlist Brand Fonts ─────────────────────────────── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Wishlist Design Tokens ───────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Warm white background — oklch approx of #FAFAF8 */
+    --background: 0.985 0.004 90;
+    --foreground: 0.135 0 0;
+
+    /* Cards — pure white */
+    --card: 1 0 0;
+    --card-foreground: 0.135 0 0;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.135 0 0;
+
+    /* Primary — near-black */
+    --primary: 0.135 0 0;
+    --primary-foreground: 0.985 0.004 90;
+
+    /* Secondary — soft warm beige */
+    --secondary: 0.955 0.012 75;
+    --secondary-foreground: 0.135 0 0;
+
+    /* Muted — light warm gray */
+    --muted: 0.96 0.006 80;
+    --muted-foreground: 0.48 0 0;
+
+    /* Accent — warm sand */
+    --accent: 0.935 0.018 75;
+    --accent-foreground: 0.135 0 0;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders — light warm gray */
+    --border: 0.9 0.008 80;
+    --input: 0.9 0.008 80;
+    --ring: 0.5 0 0;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.985 0.004 90;
+    --sidebar-foreground: 0.135 0 0;
+    --sidebar-primary: 0.135 0 0;
+    --sidebar-primary-foreground: 0.985 0.004 90;
+    --sidebar-accent: 0.935 0.018 75;
+    --sidebar-accent-foreground: 0.135 0 0;
+    --sidebar-border: 0.9 0.008 80;
+    --sidebar-ring: 0.5 0 0;
+
+    /* Brand custom tokens */
+    --wishlist-cream: 0.972 0.012 75;
+    --wishlist-sand: 0.92 0.022 70;
+    --wishlist-stone: 0.78 0.012 75;
+    --wishlist-ink: 0.135 0 0;
+  }
+
+  * {
+    border-color: oklch(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: oklch(var(--background));
+    color: oklch(var(--foreground));
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Wishlist Utility Classes ─────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+  }
+
+  .font-sans {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+  }
+
+  .tracking-brand {
+    letter-spacing: 0.15em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Subtle grain texture overlay */
+  .grain-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px;
+  }
+}
+
+/* ── Product card hover effects ───────────────────────── */
+.product-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px -8px rgba(0, 0, 0, 0.10),
+              0 8px 16px -4px rgba(0, 0, 0, 0.06);
+}
+
+.product-card .add-to-cart-overlay {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.product-card:hover .add-to-cart-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Navigation ────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  right: 50%;
+  height: 1px;
+  background: currentColor;
+  transition: left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              right 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  left: 0;
+  right: 0;
+}
+
+/* ── Scroll fade-in animation ──────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.fade-up-delay-1 { animation-delay: 0.1s; }
+.fade-up-delay-2 { animation-delay: 0.2s; }
+.fade-up-delay-3 { animation-delay: 0.3s; }
+.fade-up-delay-4 { animation-delay: 0.4s; }
+.fade-up-delay-5 { animation-delay: 0.5s; }
+
+/* ── Line clamp utilities ──────────────────────────────── */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ── Smooth image loading ──────────────────────────────── */
+img {
+  transition: opacity 0.3s ease;
+}
