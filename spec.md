@@ -1,38 +1,31 @@
-# Terrence Tan Lee (Wishlist)
+# Wishlist
 
 ## Current State
-A premium e-commerce site branded "Wishlist" with placeholder product images (generated assets), backend-driven product catalog, and contact details referencing New York/US and hello@wishlist.co. The product images use a utility (productImages.ts) that maps product indices to 6 generated image files. Brand name "Wishlist" appears in Navigation, Footer, About, and various page text.
+
+Full e-commerce site with:
+- 10 products across 4 categories (Pants, Shirts, Sets, Skirts), seeded from `seedProducts()` in the backend
+- `seedProducts()` is only called in `postupgrade` — which does NOT run on a fresh canister (first install after draft expiry)
+- This causes the "No products found" issue every time the draft expires and a new canister starts fresh
+- All product images are in `/assets/uploads/`
+- Admin dashboard at `/admin` with password `wishlist2024`
+- Checkout with phone number, COD payment, Singapore-only notice, 14-18 day delivery
+- Orders stored with no limit, paginated 25 per page
+- ShippingInfo type has name, email, address (phone is appended into address string)
 
 ## Requested Changes (Diff)
 
 ### Add
-- 7 new uploaded product images staged at /assets/uploads/ paths
-- Singapore as location on Contact page
+- Call `seedProducts()` at actor initialization time so products are seeded on fresh canister installs (not just upgrades)
 
 ### Modify
-- Brand name everywhere: "Wishlist" → "Terrence Tan Lee"
-- Product images utility: replace 6 old generated images with 7 new uploaded images
-- Hero image on HomePage: replace generated hero with one of the new uploaded images
-- About page studio image: replace generated about-studio with one of the new uploaded images
-- Product catalog displayed names/prices:
-  - Pants products: name = "Baggy Vintage Pants", price = 3,999 (SGD)
-  - Shirts products: price = 1,999 (SGD)
-- Contact page: email updated to reflect Terrence Tan Lee brand, location changed to Singapore
-- Footer: brand name, copyright updated
-- Navigation: logo text updated
-- formatPrice utility: change currency from USD to SGD
+- Backend: ensure `seedProducts()` is called both on init (actor body level) and in `postupgrade`, so products always appear regardless of whether it's a fresh deploy or an upgrade
+- Pricing: Pants S$3,999 (priceCents = 399900), Shirts S$1,999 (priceCents = 199900) — already correct, confirm unchanged
 
 ### Remove
-- All references to old generated images (hero-collection, product-wallet, product-mug, product-watch, product-candle, product-notebook, product-blanket, about-studio)
-- All "Wishlist" brand name references (text, hrefs, aria-labels)
-- New York / United States location references
-- hello@wishlist.co email
+- Nothing
 
 ## Implementation Plan
-1. Update productImages.ts: replace PRODUCT_IMAGES array with 7 new uploaded image paths, change formatPrice to use SGD currency
-2. Update Navigation.tsx: change "Wishlist" logo text to "Terrence Tan Lee"
-3. Update Footer.tsx: change "Wishlist" brand name and copyright to "Terrence Tan Lee"
-4. Update HomePage.tsx: replace hero image src with one of the new uploaded images
-5. Update AboutPage.tsx: replace studio image src with one of the new uploaded images, update brand story text references
-6. Update ContactPage.tsx: update email to terrencetanlee@gmail.com, location to Singapore
-7. Update backend seed data or frontend overrides for product names/prices for Pants (Baggy Vintage Pants, 3999) and Shirts (1999)
+
+1. Regenerate backend Motoko code — same logic as current but with `seedProducts()` called at actor body level (initialization), in addition to `postupgrade`
+2. Keep all existing features: products, cart, orders, admin, contact, ShippingInfo type unchanged
+3. No frontend changes needed

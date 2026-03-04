@@ -58,7 +58,7 @@ export function ProductDetailPage() {
     }
     setAdding(true);
     try {
-      await addItem(product.id, BigInt(quantity));
+      await addItem(product.id, BigInt(quantity), selectedSize);
     } finally {
       setAdding(false);
     }
@@ -72,7 +72,7 @@ export function ProductDetailPage() {
     }
     setBuying(true);
     try {
-      await addItem(product.id, BigInt(quantity));
+      await addItem(product.id, BigInt(quantity), selectedSize);
       // Navigate to cart after adding
       window.location.href = "/cart";
     } finally {

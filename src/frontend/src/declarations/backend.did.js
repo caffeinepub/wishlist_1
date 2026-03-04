@@ -19,6 +19,7 @@ export const Product = IDL.Record({
   'priceCents' : IDL.Nat,
 });
 export const CartItem = IDL.Record({
+  'size' : IDL.Text,
   'productId' : IDL.Nat,
   'quantity' : IDL.Nat,
 });
@@ -37,6 +38,7 @@ export const ShippingInfo = IDL.Record({
 });
 export const Order = IDL.Record({
   'id' : IDL.Nat,
+  'status' : IDL.Text,
   'totalCents' : IDL.Nat,
   'shipping' : ShippingInfo,
   'timestamp' : Time,
@@ -46,7 +48,7 @@ export const Order = IDL.Record({
 
 export const idlService = IDL.Service({
   'addProduct' : IDL.Func([Product], [], []),
-  'addToCart' : IDL.Func([IDL.Nat, IDL.Nat], [], []),
+  'addToCart' : IDL.Func([IDL.Nat, IDL.Nat, IDL.Text], [], []),
   'clearCart' : IDL.Func([], [], []),
   'getCart' : IDL.Func([], [Cart], ['query']),
   'getCategories' : IDL.Func([], [IDL.Vec(IDL.Text)], ['query']),
@@ -57,9 +59,10 @@ export const idlService = IDL.Service({
   'getProducts' : IDL.Func([], [IDL.Vec(Product)], ['query']),
   'getProductsByCategory' : IDL.Func([IDL.Text], [IDL.Vec(Product)], ['query']),
   'placeOrder' : IDL.Func([ShippingInfo], [], []),
-  'removeFromCart' : IDL.Func([IDL.Nat], [], []),
+  'removeFromCart' : IDL.Func([IDL.Nat, IDL.Text], [], []),
   'submitContactMessage' : IDL.Func([IDL.Text, IDL.Text, IDL.Text], [], []),
-  'updateCartQuantity' : IDL.Func([IDL.Nat, IDL.Nat], [], []),
+  'updateCartQuantity' : IDL.Func([IDL.Nat, IDL.Nat, IDL.Text], [], []),
+  'updateOrderStatus' : IDL.Func([IDL.Nat, IDL.Text], [], []),
 });
 
 export const idlInitArgs = [];
@@ -75,7 +78,11 @@ export const idlFactory = ({ IDL }) => {
     'category' : IDL.Text,
     'priceCents' : IDL.Nat,
   });
-  const CartItem = IDL.Record({ 'productId' : IDL.Nat, 'quantity' : IDL.Nat });
+  const CartItem = IDL.Record({
+    'size' : IDL.Text,
+    'productId' : IDL.Nat,
+    'quantity' : IDL.Nat,
+  });
   const Cart = IDL.Vec(CartItem);
   const Time = IDL.Int;
   const ContactMessage = IDL.Record({
@@ -91,6 +98,7 @@ export const idlFactory = ({ IDL }) => {
   });
   const Order = IDL.Record({
     'id' : IDL.Nat,
+    'status' : IDL.Text,
     'totalCents' : IDL.Nat,
     'shipping' : ShippingInfo,
     'timestamp' : Time,
@@ -100,7 +108,7 @@ export const idlFactory = ({ IDL }) => {
   
   return IDL.Service({
     'addProduct' : IDL.Func([Product], [], []),
-    'addToCart' : IDL.Func([IDL.Nat, IDL.Nat], [], []),
+    'addToCart' : IDL.Func([IDL.Nat, IDL.Nat, IDL.Text], [], []),
     'clearCart' : IDL.Func([], [], []),
     'getCart' : IDL.Func([], [Cart], ['query']),
     'getCategories' : IDL.Func([], [IDL.Vec(IDL.Text)], ['query']),
@@ -115,9 +123,10 @@ export const idlFactory = ({ IDL }) => {
         ['query'],
       ),
     'placeOrder' : IDL.Func([ShippingInfo], [], []),
-    'removeFromCart' : IDL.Func([IDL.Nat], [], []),
+    'removeFromCart' : IDL.Func([IDL.Nat, IDL.Text], [], []),
     'submitContactMessage' : IDL.Func([IDL.Text, IDL.Text, IDL.Text], [], []),
-    'updateCartQuantity' : IDL.Func([IDL.Nat, IDL.Nat], [], []),
+    'updateCartQuantity' : IDL.Func([IDL.Nat, IDL.Nat, IDL.Text], [], []),
+    'updateOrderStatus' : IDL.Func([IDL.Nat, IDL.Text], [], []),
   });
 };
 

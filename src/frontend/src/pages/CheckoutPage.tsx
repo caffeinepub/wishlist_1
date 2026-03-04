@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useNavigate } from "@tanstack/react-router";
-import { Loader2, Shield } from "lucide-react";
+import { Banknote, Clock, Loader2, MapPin, Shield } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -22,6 +22,7 @@ export function CheckoutPage() {
     name: "",
     email: "",
     address: "",
+    phone: "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -50,6 +51,7 @@ export function CheckoutPage() {
       newErrors.email = "Enter a valid email address";
     }
     if (!form.address.trim()) newErrors.address = "Address is required";
+    if (!form.phone.trim()) newErrors.phone = "Phone number is required";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   }
@@ -57,7 +59,6 @@ export function CheckoutPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) {
-      // Focus first error field
       const firstError = Object.keys(errors)[0];
       document.getElementById(`checkout-${firstError}`)?.focus();
       return;
@@ -67,7 +68,7 @@ export function CheckoutPage() {
       await placeOrderMutation.mutateAsync({
         name: form.name.trim(),
         email: form.email.trim(),
-        address: form.address.trim(),
+        address: `${form.address.trim()}\nPhone: ${form.phone.trim()}`,
       });
       navigate({ to: "/order-confirmation" });
     } catch {
@@ -95,9 +96,19 @@ export function CheckoutPage() {
           {/* Form */}
           <div className="lg:col-span-3">
             <form onSubmit={handleSubmit} noValidate>
-              <h2 className="text-sm font-semibold uppercase tracking-wide mb-6">
+              <h2 className="text-sm font-semibold uppercase tracking-wide mb-4">
                 Shipping Information
               </h2>
+
+              {/* Singapore-only notice */}
+              <div className="flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-sm px-4 py-3 mb-6">
+                <MapPin className="w-3.5 h-3.5 text-amber-600 mt-0.5 flex-shrink-0" />
+                <p className="text-xs text-amber-800 leading-relaxed">
+                  <span className="font-semibold">Singapore only.</span>{" "}
+                  Currently available in Singapore only. Orders outside
+                  Singapore cannot be fulfilled.
+                </p>
+              </div>
 
               <div className="space-y-5">
                 {/* Name */}
@@ -121,7 +132,10 @@ export function CheckoutPage() {
                     data-ocid="checkout.name_input"
                   />
                   {errors.name && (
-                    <p className="text-xs text-destructive mt-1">
+                    <p
+                      className="text-xs text-destructive mt-1"
+                      data-ocid="checkout.name_error"
+                    >
                       {errors.name}
                     </p>
                   )}
@@ -148,7 +162,10 @@ export function CheckoutPage() {
                     data-ocid="checkout.email_input"
                   />
                   {errors.email && (
-                    <p className="text-xs text-destructive mt-1">
+                    <p
+                      className="text-xs text-destructive mt-1"
+                      data-ocid="checkout.email_error"
+                    >
                       {errors.email}
                     </p>
                   )}
@@ -165,7 +182,7 @@ export function CheckoutPage() {
                   <Input
                     id="checkout-address"
                     type="text"
-                    placeholder="123 Main St, New York, NY 10001"
+                    placeholder="123 Orchard Road, Singapore 238858"
                     autoComplete="street-address"
                     value={form.address}
                     onChange={(e) =>
@@ -175,14 +192,67 @@ export function CheckoutPage() {
                     data-ocid="checkout.address_input"
                   />
                   {errors.address && (
-                    <p className="text-xs text-destructive mt-1">
+                    <p
+                      className="text-xs text-destructive mt-1"
+                      data-ocid="checkout.address_error"
+                    >
                       {errors.address}
+                    </p>
+                  )}
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <Label
+                    htmlFor="checkout-phone"
+                    className="text-xs uppercase tracking-wide text-muted-foreground mb-2 block"
+                  >
+                    Phone Number
+                  </Label>
+                  <Input
+                    id="checkout-phone"
+                    type="tel"
+                    placeholder="+65 9123 4567"
+                    autoComplete="tel"
+                    value={form.phone}
+                    onChange={(e) =>
+                      setForm((f) => ({ ...f, phone: e.target.value }))
+                    }
+                    className={`rounded-sm h-11 ${errors.phone ? "border-destructive" : ""}`}
+                    data-ocid="checkout.phone_input"
+                  />
+                  {errors.phone && (
+                    <p
+                      className="text-xs text-destructive mt-1"
+                      data-ocid="checkout.phone_error"
+                    >
+                      {errors.phone}
                     </p>
                   )}
                 </div>
               </div>
 
+              {/* Payment Method */}
               <div className="mt-8">
+                <h2 className="text-sm font-semibold uppercase tracking-wide mb-3">
+                  Payment Method
+                </h2>
+                <div className="flex items-start gap-3 border border-border rounded-sm px-4 py-4 bg-card">
+                  <div className="w-8 h-8 bg-foreground/5 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Banknote className="w-4 h-4 text-foreground" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">
+                      Cash on Delivery (COD)
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Payment is collected upon delivery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6">
                 <Button
                   type="submit"
                   disabled={
@@ -199,7 +269,7 @@ export function CheckoutPage() {
                   ) : (
                     <>
                       <Shield className="w-4 h-4 mr-2" />
-                      Place Order — {formatPrice(BigInt(subtotalCents))}
+                      Confirm Order — Cash on Delivery
                     </>
                   )}
                 </Button>
@@ -235,7 +305,7 @@ export function CheckoutPage() {
                         {item.product?.name ?? "Product"}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Qty: {Number(item.quantity)}
+                        Size: {item.size} · Qty: {Number(item.quantity)}
                       </p>
                     </div>
                     <p className="text-xs font-semibold flex-shrink-0">
@@ -272,6 +342,14 @@ export function CheckoutPage() {
               <div className="flex justify-between text-sm font-semibold">
                 <span>Total</span>
                 <span>{formatPrice(BigInt(subtotalCents))}</span>
+              </div>
+
+              {/* Delivery time notice */}
+              <div className="flex items-start gap-2 mt-4 pt-4 border-t border-border/50">
+                <Clock className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Estimated delivery: 14–18 days after order confirmation.
+                </p>
               </div>
             </div>
           </div>

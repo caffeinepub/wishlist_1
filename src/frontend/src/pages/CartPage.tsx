@@ -43,22 +43,26 @@ export function CartPage() {
 
   const subtotal = formatPrice(BigInt(subtotalCents));
 
-  async function handleRemove(productId: bigint) {
+  async function handleRemove(productId: bigint, size: string) {
     const key = productId.toString();
     setRemovingId(key);
     try {
-      await removeItem(productId);
+      await removeItem(productId, size);
     } finally {
       setRemovingId(null);
     }
   }
 
-  async function handleQuantityChange(productId: bigint, newQty: number) {
+  async function handleQuantityChange(
+    productId: bigint,
+    newQty: number,
+    size: string,
+  ) {
     if (newQty < 1) return;
     const key = productId.toString();
     setUpdatingId(key);
     try {
-      await updateQuantity(productId, BigInt(newQty));
+      await updateQuantity(productId, BigInt(newQty), size);
     } finally {
       setUpdatingId(null);
     }
@@ -161,6 +165,11 @@ export function CartPage() {
                       >
                         {item.product?.name ?? "Product"}
                       </Link>
+                      {item.size && (
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          Size: {item.size}
+                        </p>
+                      )}
 
                       {/* Quantity controls */}
                       <div className="flex items-center gap-3 mt-3">
@@ -171,6 +180,7 @@ export function CartPage() {
                               handleQuantityChange(
                                 item.productId,
                                 Number(item.quantity) - 1,
+                                item.size,
                               )
                             }
                             disabled={
@@ -196,6 +206,7 @@ export function CartPage() {
                               handleQuantityChange(
                                 item.productId,
                                 Number(item.quantity) + 1,
+                                item.size,
                               )
                             }
                             disabled={updatingId === item.productId.toString()}
@@ -209,7 +220,9 @@ export function CartPage() {
 
                         <button
                           type="button"
-                          onClick={() => handleRemove(item.productId)}
+                          onClick={() =>
+                            handleRemove(item.productId, item.size)
+                          }
                           disabled={removingId === item.productId.toString()}
                           className="text-muted-foreground hover:text-destructive transition-colors"
                           aria-label="Remove item"

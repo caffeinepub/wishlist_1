@@ -77,7 +77,7 @@ export function HomePage() {
         {/* Background image */}
         <div className="absolute inset-0">
           <img
-            src="/assets/uploads/952129590a0cb934971fb405b1ce688d-7.jpg"
+            src="/assets/uploads/952129590a0cb934971fb405b1ce688d-1-7.jpg"
             alt="Wishlist collection"
             className="w-full h-full object-cover"
           />

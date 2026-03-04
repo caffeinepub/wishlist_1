@@ -14,9 +14,17 @@ interface CartContextValue {
   cartItems: CartItem[];
   cartCount: number;
   isLoading: boolean;
-  addItem: (productId: bigint, quantity?: bigint) => Promise<void>;
-  updateQuantity: (productId: bigint, quantity: bigint) => Promise<void>;
-  removeItem: (productId: bigint) => Promise<void>;
+  addItem: (
+    productId: bigint,
+    quantity?: bigint,
+    size?: string,
+  ) => Promise<void>;
+  updateQuantity: (
+    productId: bigint,
+    quantity: bigint,
+    size: string,
+  ) => Promise<void>;
+  removeItem: (productId: bigint, size: string) => Promise<void>;
   clearCart: () => Promise<void>;
 }
 
@@ -36,8 +44,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const addItem = useCallback(
-    async (productId: bigint, quantity = 1n) => {
-      await addToCartMutation.mutateAsync({ productId, quantity });
+    async (productId: bigint, quantity = 1n, size = "M") => {
+      await addToCartMutation.mutateAsync({ productId, quantity, size });
       await queryClient.invalidateQueries({ queryKey: ["cart"] });
       toast.success("Added to cart");
     },
@@ -45,15 +53,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   );
 
   const updateQuantity = useCallback(
-    async (productId: bigint, quantity: bigint) => {
-      await updateQuantityMutation.mutateAsync({ productId, quantity });
+    async (productId: bigint, quantity: bigint, size: string) => {
+      await updateQuantityMutation.mutateAsync({ productId, quantity, size });
     },
     [updateQuantityMutation],
   );
 
   const removeItem = useCallback(
-    async (productId: bigint) => {
-      await removeFromCartMutation.mutateAsync(productId);
+    async (productId: bigint, size: string) => {
+      await removeFromCartMutation.mutateAsync({ productId, size });
       toast.success("Removed from cart");
     },
     [removeFromCartMutation],

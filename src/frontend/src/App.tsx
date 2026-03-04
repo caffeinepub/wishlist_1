@@ -5,11 +5,13 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
+  useRouterState,
 } from "@tanstack/react-router";
 import { Footer } from "./components/layout/Footer";
 import { Navigation } from "./components/layout/Navigation";
 import { CartProvider } from "./context/CartContext";
 import { AboutPage } from "./pages/AboutPage";
+import { AdminPage } from "./pages/AdminPage";
 import { CartPage } from "./pages/CartPage";
 import { CheckoutPage } from "./pages/CheckoutPage";
 import { ContactPage } from "./pages/ContactPage";
@@ -19,8 +21,20 @@ import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { ShopPage } from "./pages/ShopPage";
 
 // ── Root Layout ───────────────────────────────────────────
-const rootRoute = createRootRoute({
-  component: () => (
+function RootLayout() {
+  const { location } = useRouterState();
+  const isAdmin = location.pathname.startsWith("/admin");
+
+  if (isAdmin) {
+    return (
+      <>
+        <Outlet />
+        <Toaster position="bottom-right" />
+      </>
+    );
+  }
+
+  return (
     <CartProvider>
       <div className="min-h-screen flex flex-col grain-overlay">
         <Navigation />
@@ -31,7 +45,11 @@ const rootRoute = createRootRoute({
       </div>
       <Toaster position="bottom-right" />
     </CartProvider>
-  ),
+  );
+}
+
+const rootRoute = createRootRoute({
+  component: RootLayout,
 });
 
 // ── Routes ────────────────────────────────────────────────
@@ -83,6 +101,12 @@ const contactRoute = createRoute({
   component: ContactPage,
 });
 
+const adminRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/admin",
+  component: AdminPage,
+});
+
 // ── Router ────────────────────────────────────────────────
 const routeTree = rootRoute.addChildren([
   homeRoute,
@@ -93,6 +117,7 @@ const routeTree = rootRoute.addChildren([
   orderConfirmationRoute,
   aboutRoute,
   contactRoute,
+  adminRoute,
 ]);
 
 const router = createRouter({ routeTree });

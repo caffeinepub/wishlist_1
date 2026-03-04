@@ -1,10 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle, Clock } from "lucide-react";
 import { motion } from "motion/react";
 import { useGetMyOrders } from "../hooks/useQueries";
 import { formatPrice } from "../utils/productImages";
+
+function cleanAddress(raw: string): string {
+  return raw
+    .split("\n")
+    .filter((l) => !l.startsWith("Phone: "))
+    .join(", ");
+}
 
 export function OrderConfirmationPage() {
   const { data: orders = [] } = useGetMyOrders();
@@ -58,7 +65,7 @@ export function OrderConfirmationPage() {
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Address</span>
                   <span className="font-medium text-right max-w-[60%] break-words">
-                    {latestOrder.shipping.address}
+                    {cleanAddress(latestOrder.shipping.address)}
                   </span>
                 </div>
 
@@ -71,6 +78,20 @@ export function OrderConfirmationPage() {
                 <div className="flex justify-between text-sm font-semibold">
                   <span>Total</span>
                   <span>{formatPrice(latestOrder.totalCents)}</span>
+                </div>
+
+                <Separator />
+
+                <div className="flex items-start gap-2">
+                  <Clock className="w-3.5 h-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                  <div className="flex-1 flex justify-between text-sm gap-4">
+                    <span className="text-muted-foreground">
+                      Estimated Delivery
+                    </span>
+                    <span className="font-medium text-right">
+                      14–18 days after order confirmation
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

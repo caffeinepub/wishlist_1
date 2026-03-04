@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Heart } from "lucide-react";
+import { Heart, Leaf } from "lucide-react";
 import { SiInstagram, SiX } from "react-icons/si";
 
 export function Footer() {
@@ -20,7 +20,14 @@ export function Footer() {
             Curated fashion for the considered wardrobe. Each piece chosen for
             its quality, craftsmanship, and enduring style.
           </p>
-          <div className="flex gap-4 mt-6">
+          <div className="flex items-start gap-2 mt-4 max-w-xs">
+            <Leaf className="w-3 h-3 text-muted-foreground/70 mt-0.5 flex-shrink-0" />
+            <p className="text-xs text-muted-foreground/80 leading-relaxed">
+              1% of every purchase goes toward initiatives that help feed people
+              in need.
+            </p>
+          </div>
+          <div className="flex gap-4 mt-5">
             <a
               href="https://instagram.com/wishlistsg"
               target="_blank"

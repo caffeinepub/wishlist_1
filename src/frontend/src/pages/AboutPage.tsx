@@ -99,7 +99,7 @@ export function AboutPage() {
         <FadeInSection>
           <div className="relative rounded-sm overflow-hidden aspect-[16/9] bg-wishlist-cream">
             <img
-              src="/assets/uploads/14a7c72f2bc24e76a21bc92215ddb3ca-2.jpg"
+              src="/assets/uploads/14a7c72f2bc24e76a21bc92215ddb3ca-1-1.jpg"
               alt="Wishlist"
               className="w-full h-full object-cover"
             />

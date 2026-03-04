@@ -11,7 +11,11 @@ import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
 export type Cart = Array<CartItem>;
-export interface CartItem { 'productId' : bigint, 'quantity' : bigint }
+export interface CartItem {
+  'size' : string,
+  'productId' : bigint,
+  'quantity' : bigint,
+}
 export interface ContactMessage {
   'name' : string,
   'email' : string,
@@ -20,6 +24,7 @@ export interface ContactMessage {
 }
 export interface Order {
   'id' : bigint,
+  'status' : string,
   'totalCents' : bigint,
   'shipping' : ShippingInfo,
   'timestamp' : Time,
@@ -44,7 +49,7 @@ export interface ShippingInfo {
 export type Time = bigint;
 export interface _SERVICE {
   'addProduct' : ActorMethod<[Product], undefined>,
-  'addToCart' : ActorMethod<[bigint, bigint], undefined>,
+  'addToCart' : ActorMethod<[bigint, bigint, string], undefined>,
   'clearCart' : ActorMethod<[], undefined>,
   'getCart' : ActorMethod<[], Cart>,
   'getCategories' : ActorMethod<[], Array<string>>,
@@ -55,9 +60,10 @@ export interface _SERVICE {
   'getProducts' : ActorMethod<[], Array<Product>>,
   'getProductsByCategory' : ActorMethod<[string], Array<Product>>,
   'placeOrder' : ActorMethod<[ShippingInfo], undefined>,
-  'removeFromCart' : ActorMethod<[bigint], undefined>,
+  'removeFromCart' : ActorMethod<[bigint, string], undefined>,
   'submitContactMessage' : ActorMethod<[string, string, string], undefined>,
-  'updateCartQuantity' : ActorMethod<[bigint, bigint], undefined>,
+  'updateCartQuantity' : ActorMethod<[bigint, bigint, string], undefined>,
+  'updateOrderStatus' : ActorMethod<[bigint, string], undefined>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

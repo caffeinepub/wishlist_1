@@ -21,11 +21,13 @@ export interface ContactMessage {
 export type Time = bigint;
 export type Cart = Array<CartItem>;
 export interface CartItem {
+    size: string;
     productId: bigint;
     quantity: bigint;
 }
 export interface Order {
     id: bigint;
+    status: string;
     totalCents: bigint;
     shipping: ShippingInfo;
     timestamp: Time;
@@ -44,7 +46,7 @@ export interface Product {
 }
 export interface backendInterface {
     addProduct(product: Product): Promise<void>;
-    addToCart(productId: bigint, quantity: bigint): Promise<void>;
+    addToCart(productId: bigint, quantity: bigint, size: string): Promise<void>;
     clearCart(): Promise<void>;
     getCart(): Promise<Cart>;
     getCategories(): Promise<Array<string>>;
@@ -55,7 +57,8 @@ export interface backendInterface {
     getProducts(): Promise<Array<Product>>;
     getProductsByCategory(category: string): Promise<Array<Product>>;
     placeOrder(shipping: ShippingInfo): Promise<void>;
-    removeFromCart(productId: bigint): Promise<void>;
+    removeFromCart(productId: bigint, size: string): Promise<void>;
     submitContactMessage(name: string, email: string, message: string): Promise<void>;
-    updateCartQuantity(productId: bigint, quantity: bigint): Promise<void>;
+    updateCartQuantity(productId: bigint, quantity: bigint, size: string): Promise<void>;
+    updateOrderStatus(orderId: bigint, status: string): Promise<void>;
 }

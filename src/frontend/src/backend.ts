@@ -103,11 +103,13 @@ export interface ContactMessage {
 export type Time = bigint;
 export type Cart = Array<CartItem>;
 export interface CartItem {
+    size: string;
     productId: bigint;
     quantity: bigint;
 }
 export interface Order {
     id: bigint;
+    status: string;
     totalCents: bigint;
     shipping: ShippingInfo;
     timestamp: Time;
@@ -126,7 +128,7 @@ export interface Product {
 }
 export interface backendInterface {
     addProduct(product: Product): Promise<void>;
-    addToCart(productId: bigint, quantity: bigint): Promise<void>;
+    addToCart(productId: bigint, quantity: bigint, size: string): Promise<void>;
     clearCart(): Promise<void>;
     getCart(): Promise<Cart>;
     getCategories(): Promise<Array<string>>;
@@ -137,9 +139,10 @@ export interface backendInterface {
     getProducts(): Promise<Array<Product>>;
     getProductsByCategory(category: string): Promise<Array<Product>>;
     placeOrder(shipping: ShippingInfo): Promise<void>;
-    removeFromCart(productId: bigint): Promise<void>;
+    removeFromCart(productId: bigint, size: string): Promise<void>;
     submitContactMessage(name: string, email: string, message: string): Promise<void>;
-    updateCartQuantity(productId: bigint, quantity: bigint): Promise<void>;
+    updateCartQuantity(productId: bigint, quantity: bigint, size: string): Promise<void>;
+    updateOrderStatus(orderId: bigint, status: string): Promise<void>;
 }
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
@@ -157,17 +160,17 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async addToCart(arg0: bigint, arg1: bigint): Promise<void> {
+    async addToCart(arg0: bigint, arg1: bigint, arg2: string): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.addToCart(arg0, arg1);
+                const result = await this.actor.addToCart(arg0, arg1, arg2);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.addToCart(arg0, arg1);
+            const result = await this.actor.addToCart(arg0, arg1, arg2);
             return result;
         }
     }
@@ -311,17 +314,17 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async removeFromCart(arg0: bigint): Promise<void> {
+    async removeFromCart(arg0: bigint, arg1: string): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.removeFromCart(arg0);
+                const result = await this.actor.removeFromCart(arg0, arg1);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.removeFromCart(arg0);
+            const result = await this.actor.removeFromCart(arg0, arg1);
             return result;
         }
     }
@@ -339,17 +342,31 @@ export class Backend implements backendInterface {
             return result;
         }
     }
-    async updateCartQuantity(arg0: bigint, arg1: bigint): Promise<void> {
+    async updateCartQuantity(arg0: bigint, arg1: bigint, arg2: string): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.updateCartQuantity(arg0, arg1);
+                const result = await this.actor.updateCartQuantity(arg0, arg1, arg2);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.updateCartQuantity(arg0, arg1);
+            const result = await this.actor.updateCartQuantity(arg0, arg1, arg2);
+            return result;
+        }
+    }
+    async updateOrderStatus(arg0: bigint, arg1: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.updateOrderStatus(arg0, arg1);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.updateOrderStatus(arg0, arg1);
             return result;
         }
     }
